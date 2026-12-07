@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* La marca manda: fondo blanco, rosado principal, negro secundario. */
+@theme {
+  --color-rosa: #BD2E57;
+  --color-rosa-suave: #FAEEF2;
+  --color-negro: #121212;
+  --color-gris: #6E6E73;
+  --color-linea: #E6E3E4;
+  --color-verde: #2F7A52;
+  --color-rojo: #B3261E;
+  --color-hueso: #FAF8F9;
+  --color-barra: #F6F3F4;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Una sola familia neutra. Nada de cursivas ni serif, igual que en la app Android. */
+html {
+  -webkit-text-size-adjust: 100%;
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-negro);
+  /* El rebote de Safari deja ver el fondo del navegador bajo una app instalada. */
+  overscroll-behavior-y: none;
+}
+
+/* Nada de `button { color: inherit }` suelto acá: el CSS sin capa le gana a las utilidades
+   de Tailwind y dejaría los botones de color rosa o blanco pintados de negro.
+   iOS hace zoom al enfocar un campo de menos de 16px, y eso sí lo queremos siempre. */
+input { font-size: 16px; }
+
+::selection { background: var(--color-rosa-suave); }
+
+/* Escala tipográfica, portada de Tema.kt. */
+.t-display  { font-size: 34px; line-height: 38px; font-weight: 700; letter-spacing: -0.8px; }
+.t-headline { font-size: 20px; line-height: 26px; font-weight: 600; }
+.t-title    { font-size: 18px; line-height: 24px; font-weight: 600; }
+.t-titulo-m { font-size: 16px; line-height: 22px; font-weight: 600; }
+.t-body     { font-size: 16px; line-height: 22px; }
+.t-body-m   { font-size: 14px; line-height: 20px; }
+.t-body-s   { font-size: 13px; line-height: 18px; }
+.t-label    { font-size: 14px; font-weight: 600; letter-spacing: 0.3px; }
+.t-label-s  { font-size: 11px; font-weight: 500; letter-spacing: 1.2px; text-transform: uppercase; }
+
+/* Respeta las zonas seguras del iPhone (notch y barra de gestos). */
+.pt-segura { padding-top: env(safe-area-inset-top); }
+.pb-segura { padding-bottom: env(safe-area-inset-bottom); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
